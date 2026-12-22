@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realistic 3D City Simulation</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>URBAN CITY</h1>
+            <p>3D DAY & NIGHT SIMULATION</p>
+        </div>
+        <div class="live-status">
+            <span class="live-dot"></span>
+            SIMULATION ACTIVE
+        </div>
+    </header>
+
+    <section class="dashboard">
+        <div class="info">
+            <span>TIME</span>
+            <strong id="timeDisplay">12:00 PM</strong>
+        </div>
+        <div class="info">
+            <span>ENVIRONMENT</span>
+            <strong id="environmentDisplay">Daytime</strong>
+        </div>
+        <div class="info">
+            <span>WEATHER</span>
+            <strong id="weatherDisplay">Sunny</strong>
+        </div>
+        <div class="info">
+            <span>VEHICLE SPEED</span>
+            <strong id="speedDisplay">Normal</strong>
+        </div>
+        <div class="info">
+            <span>TRAFFIC LIGHT</span>
+            <strong id="trafficDisplay">GREEN</strong>
+        </div>
+    </section>
+
+    <main id="scene-container"></main>
+
+    <section class="controls">
+
+        <div class="control-group">
+            <h3>Simulation</h3>
+            <button id="startBtn">▶ Start</button>
+            <button id="pauseBtn">Ⅱ Pause</button>
+            <button id="resetBtn">↻ Reset</button>
+        </div>
+
+        <div class="control-group">
+            <h3>Time</h3>
+            <button id="dayBtn">☀ Day</button>
+            <button id="nightBtn">☾ Night</button>
+            <button id="autoBtn">◷ Auto</button>
+        </div>
+
+        <div class="control-group">
+            <h3>Weather</h3>
+            <select id="weatherSelect">
+                <option value="sunny">Sunny</option>
+                <option value="cloudy">Cloudy</option>
+                <option value="rainy">Rainy</option>
+                <option value="foggy">Foggy</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <h3>Vehicle Speed</h3>
+            <select id="speedSelect">
+                <option value="0.7">Slow</option>
+                <option value="1.4" selected>Normal</option>
+                <option value="2.4">Fast</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <h3>Camera</h3>
+            <select id="cameraSelect">
+                <option value="street">Street View</option>
+                <option value="front">Front View</option>
+                <option value="side">Side View</option>
+                <option value="top">Top View</option>
+            </select>
+        </div>
+
+        <div class="control-group traffic-controls">
+            <h3>Manual Traffic Light</h3>
+            <button id="greenBtn" class="traffic-btn">GREEN</button>
+            <button id="yellowBtn" class="traffic-btn">YELLOW</button>
+            <button id="redBtn" class="traffic-btn">RED</button>
+        </div>
+
+    </section>
+
+    <div class="hint">
+        Drag to rotate camera · Scroll to zoom
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

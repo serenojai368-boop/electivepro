@@ -1,0 +1,253 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #101820;
+    color: white;
+}
+
+#scene-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#scene-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.topbar {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    pointer-events: none;
+}
+
+.topbar h1 {
+    font-size: 23px;
+    letter-spacing: 4px;
+}
+
+.topbar p {
+    color: #b9c9d5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.live-status {
+    background: #152a32cc;
+    border: 1px solid #49616b;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #4ce58b;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.dashboard {
+    position: absolute;
+    z-index: 2;
+    top: 95px;
+    left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 175px;
+}
+
+.info {
+    background: #101c26d9;
+    border: 1px solid #40515d;
+    border-radius: 9px;
+    padding: 11px 13px;
+    backdrop-filter: blur(8px);
+}
+
+.info span {
+    display: block;
+    color: #9db0bd;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.info strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.controls {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: min(95%, 1150px);
+    max-height: 45vh;
+    overflow-y: auto;
+    padding: 14px;
+    background: #101c26e8;
+    border: 1px solid #40515d;
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.control-group h3 {
+    font-size: 10px;
+    color: #aebfca;
+    letter-spacing: 1px;
+}
+
+button, select {
+    border: 1px solid #526673;
+    background: #243642;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    outline: none;
+}
+
+button:hover, select:hover {
+    background: #365466;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#dayBtn {
+    background: #a56c23;
+}
+
+#nightBtn {
+    background: #343b75;
+}
+
+/* MANUAL TRAFFIC LIGHT */
+
+.traffic-controls {
+    min-width: 155px;
+}
+
+.traffic-btn {
+    font-weight: bold;
+    border: none;
+    transition: 0.2s;
+}
+
+.traffic-btn.green {
+    background: #168b4c;
+    color: white;
+}
+
+.traffic-btn.green:hover {
+    background: #20c56b;
+}
+
+.traffic-btn.yellow {
+    background: #d39a13;
+    color: #151515;
+}
+
+.traffic-btn.yellow:hover {
+    background: #ffca28;
+}
+
+.traffic-btn.red {
+    background: #b92b32;
+    color: white;
+}
+
+.traffic-btn.red:hover {
+    background: #f0444c;
+}
+
+.traffic-btn.active {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.hint {
+    position: absolute;
+    z-index: 2;
+    right: 22px;
+    top: 25px;
+    color: white;
+    background: #101c26aa;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        top: 90px;
+        width: 125px;
+        gap: 5px;
+    }
+
+    .info {
+        padding: 8px;
+    }
+
+    .info strong {
+        font-size: 11px;
+    }
+
+    .controls {
+        bottom: 10px;
+        gap: 8px;
+        padding: 9px;
+        max-height: 48vh;
+    }
+
+    button, select {
+        padding: 7px;
+        font-size: 9px;
+    }
+
+    .control-group h3 {
+        font-size: 8px;
+    }
+
+    .hint {
+        display: none;
+    }
+}
