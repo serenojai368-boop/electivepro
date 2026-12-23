@@ -253,57 +253,6 @@ for (let i = 0; i < 13; i++) {
     );
 }
 
-// TREES
-
-const treeGroups = [];
-
-function createTree(x, z) {
-    const group = new THREE.Group();
-
-    const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.18, 0.25, 2.3, 8),
-        new THREE.MeshStandardMaterial({ color: 0x65452c })
-    );
-
-    trunk.position.y = 1.15;
-    trunk.castShadow = true;
-    group.add(trunk);
-
-    const leavesMaterial = new THREE.MeshStandardMaterial({
-        color: 0x356b3c,
-        roughness: 1
-    });
-
-    const leaf1 = new THREE.Mesh(
-        new THREE.SphereGeometry(1.15, 12, 10),
-        leavesMaterial
-    );
-
-    leaf1.position.set(0, 0, 0);
-    leaf1.scale.set(1, 1.15, 1);
-    leaf1.castShadow = true;
-    group.add(leaf1);
-
-    const leaf2 = new THREE.Mesh(
-        new THREE.SphereGeometry(0.85, 12, 10),
-        leavesMaterial.clone()
-    );
-
-    leaf2.position.set(0.45, 3.5, 0.1);
-    leaf2.castShadow = true;
-    group.add(leaf2);
-
-    group.position.set(x, 0.3, z);
-    scene.add(group);
-
-    treeGroups.push(group);
-}
-
-for (let z = 20; z > -165; z -= 13) {
-    createTree(-9.3, z);
-    createTree(9.3, z - 5);
-}
-
 // STREETLIGHTS
 
 const streetLights = [];
