@@ -279,7 +279,7 @@ function createTree(x, z) {
         leavesMaterial
     );
 
-    leaf1.position.set(0, 2.9, 0);
+    leaf1.position.set(0, 0, 0);
     leaf1.scale.set(1, 1.15, 1);
     leaf1.castShadow = true;
     group.add(leaf1);
